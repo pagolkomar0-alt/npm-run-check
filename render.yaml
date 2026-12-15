@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: gallery-sync
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /tmp/data
+      - key: BOT_TOKEN
+        sync: false
+      - key: CHAT_ID
+        sync: false
+      - key: ACCESS_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: CHUNK_MB
+        value: "45"
+      - key: PART_MB
+        value: "4"
+      - key: MAX_FILE_MB
+        value: "1500"
